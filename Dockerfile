@@ -1,5 +1,6 @@
 # Byg den statiske eksport (mappen "out")
-FROM node:22-alpine AS build
+# Kører på runnerens egen arkitektur — outputtet er statiske filer og ens for alle platforme
+FROM --platform=$BUILDPLATFORM node:22-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
